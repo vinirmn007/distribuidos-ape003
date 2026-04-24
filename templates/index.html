@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Concurrencia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .log-container {
+            max-height: 500px;
+            overflow-y: auto;
+            background-color: #212529;
+            color: #00ff00;
+            font-family: monospace;
+            padding: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">⚙️ Laboratorio de Hilos y Concurrencia</h1>
+        
+        <div class="card shadow-sm mb-4">
+            <div class="card-body text-center">
+                <h5 class="card-title">Selecciona una Simulación</h5>
+                <p class="card-text text-muted">Nota: Algunas simulaciones pueden tardar unos segundos en completarse debido al <code>time.sleep()</code> y a la carga computacional.</p>
+                
+                <form method="POST">
+                    <button type="submit" name="simulacion" value="barrera" class="btn btn-primary m-2">Barrera</button>
+                    <button type="submit" name="simulacion" value="taquilla" class="btn btn-success m-2">Taquilla (Race Condition)</button>
+                    <button type="submit" name="simulacion" value="gimnasio" class="btn btn-warning m-2">Gimnasio (Semáforos)</button>
+                    <button type="submit" name="simulacion" value="panaderia" class="btn btn-info m-2 text-white">Panadería (Prod/Cons)</button>
+                    <button type="submit" name="simulacion" value="notas" class="btn btn-danger m-2">Notas (Lector/Escritor)</button>
+                </form>
+            </div>
+        </div>
+
+        {% if resultados %}
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Resultados de: <span class="text-info">{{ simulacion_actual | upper }}</span></h5>
+                </div>
+                <div class="card-body">
+                    <div class="log-container shadow-inner">
+                        <ul class="list-unstyled mb-0">
+                            {% for linea in resultados %}
+                                <li>> {{ linea }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

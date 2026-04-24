@@ -2,7 +2,7 @@ import threading
 import time
 import random
 
-from Gimnasio import MiSemaforo
+from funciones.Gimnasio import MiSemaforo
 
 def Notas(Estudiantes=4, Profesores=2):    
     cant_lectores = 0

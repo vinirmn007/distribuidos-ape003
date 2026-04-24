@@ -2,7 +2,7 @@ import threading
 import time
 import random
 
-from Gimnasio import Gimnasio, MiSemaforo
+from funciones.Gimnasio import MiSemaforo
 
 def Panaderia():  
     espacios_vacios = MiSemaforo(5)
